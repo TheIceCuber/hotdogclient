@@ -41,6 +41,6 @@ public abstract class ConnectionMixin {
 
     @Inject(method = "sendPacket", at = @At("HEAD"))
     private void hotdog$send(Packet<?> packet, ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
-        if (packet instanceof ServerboundUseItemOnPacket use) SecretWatch.onUse(use.getHitResult().getBlockPos());
+        if (packet instanceof ServerboundUseItemOnPacket use) SecretWatch.onUse(use.hitResult().getBlockPos());
     }
 }
