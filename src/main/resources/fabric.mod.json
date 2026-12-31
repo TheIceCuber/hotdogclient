@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "hotdogclient",
+  "version": "${version}",
+  "name": "Hotdog Client",
+  "description": "Personal Hypixel SkyBlock client mod: blood timer, lag and secret trackers, fake cheat HUD.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.hotdog.HotdogClient"] },
+  "mixins": ["hotdogclient.mixins.json"],
+  "breaks": { "bloodtimer": "*" },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
