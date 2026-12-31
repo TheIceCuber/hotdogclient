@@ -1,5 +1,6 @@
 package dev.hotdog.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.hotdog.Config;
 import dev.hotdog.HotdogClient;
 import dev.hotdog.Hud;
@@ -69,11 +70,11 @@ public final class EditHudScreen extends ThemedScreen {
         if (super.mouseClicked(event, doubleClick)) return true;
         HudId id = at(event.x(), event.y());
         if (id == null) return false;
-        if (event.button() == 1) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             openScreen(new StyleScreen(id, this));
             return true;
         }
-        if (event.button() != 0) return false;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         dragging = id;
         Config.Position pos = id.get(HotdogClient.config);
         grabX = event.x() - Hud.screenX(pos, Hud.sample(id));

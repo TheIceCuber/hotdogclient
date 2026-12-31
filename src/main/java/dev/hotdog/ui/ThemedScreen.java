@@ -1,5 +1,6 @@
 package dev.hotdog.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.hotdog.HotdogClient;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -141,7 +142,7 @@ public abstract class ThemedScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             for (Control c : controls) {
                 if (c.click != null && inside(c, event.x(), event.y())) {
                     c.click.run();
